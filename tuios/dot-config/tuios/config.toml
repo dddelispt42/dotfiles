@@ -123,23 +123,27 @@ open_default_window = true
 layout = "bsp"
 
 [keybindings.global]
-command_palette = []
-launcher = []
+command_palette = ["alt+p"]
+launcher = ["alt+l"]
+
+# [keybindings.terminal_mode]
+# # Paste only on ctrl+middle, and give the plain middle click to every program
+# terminal_paste_host = ["ctrl+shift+v", "super+v", "shift+super+v", "ctrl+middle"]
 
 [appearance]
 theme = "catppuccin_mocha"
 border_style = "rounded"
 window_title_position = "top"
 window_title_style = "pill"
-window_title_align = "left"
-shared_borders = true
+window_title_align = "right"
+shared_borders = false
 hide_window_buttons = false
 window_button_style = "dots"
 window_button_position = "right"
-hide_scrollbar = false
+hide_scrollbar = true
 gap = 0
 tiling_scheme = "spiral"
-master_ratio = 60
+master_ratio = 50
 master_count = 1
 dim_unfocused = 35
 dim_multifocus = false
@@ -164,17 +168,17 @@ zoom_borderless = true
 # [appearance.scrollbar]
 # style = "track"
 
-# [appearance.sidebar.left]
-# enabled = true
-# width = 25
+[appearance.sidebar.left]
+enabled = true
+width = 25
 
 [appearance.sidebar]
 enabled = true
 width = 25
 position = "left"
-sections = "sessions:25,terminals,files:25,agents:34,git"
+sections = "sessions:25,agents,terminals,files:25,git"
 row_style = "pill"
-header_style = "plain"
+header_style = "icon"
 density = "roomy"
 show_numbers = true
 folder_click = "navigate"
@@ -193,10 +197,17 @@ between_agents = true
 
 [daemon]
 window_size = "latest"
+log_level = "off"
 
 [tape]
 auto_review = false
 show_status = true
 
-[hosts.aibox]
-addr = "aibox"
+[agents]
+enabled = true
+
+[plugins]
+enabled = ["chmarax.herdr-nvim", "worktrunk", "ray.plugin-manager"]
+
+[spotlight]
+enabled = false
