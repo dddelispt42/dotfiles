@@ -99,6 +99,8 @@ if tty -s; then
         zstyle ':completion:*:git:*' group-order 'main commands' 'alias commands' 'external commands'
         source <(carapace _carapace)
     fi
+    # source completions
+    source "${fpath[1]}/"*
     # fastfetch
 fi
 

@@ -80,12 +80,22 @@ if command -v fc-cache >/dev/null; then
 			if cd "$(mktemp -d)"; then
 				wget --no-check-certificate "https://github.com/ryanoasis/nerd-fonts/releases/download/${NERDFONT_VERSION}/${font}.zip"
 				unzip "${font}.zip"
-				mv ./*.ttf "${XDG_DATA_HOME}/fonts"
+				mv -f ./*.ttf "${XDG_DATA_HOME}/fonts"
 				fc-cache -fv
 				cd - || true
 			fi
 		fi
 	done
+  if [ ! -f "${XDG_DATA_HOME}/fonts/OpenMono-Black.ttf" ]; then
+    echo "Installing OpenMono..."
+    if cd "$(mktemp -d)"; then
+      wget --no-check-certificate "https://github.com/anomalyco/openmono/releases/latest/download/OpenMonoAll.zip"
+      unzip "OpenMonoAll.zip"
+      mv -f ./**/*.ttf "${XDG_DATA_HOME}/fonts"
+      fc-cache -fv
+      cd - || true
+    fi
+  fi
 fi
 
 mkdir -p "$XDG_STATE_HOME"/nvim/{undo,backup,swap,sessions,spell} &>/dev/null

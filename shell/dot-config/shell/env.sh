@@ -236,7 +236,8 @@ export XCURSOR_PATH=/usr/share/icons:${XDG_DATA_HOME}/icons
 
 # JAVA
 export PATH=$PATH:/opt/java/bin
-export JAVA_HOME=/opt/java
+# export JAVA_HOME=/opt/java
+export JAVA_HOME=/usr/lib/jvm/default-runtime
 export _JAVA_OPTIONS=-Djava.util.prefs.userRoot="$XDG_CONFIG_HOME"/java
 
 # Python - disable keyring
