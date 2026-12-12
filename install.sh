@@ -156,15 +156,30 @@ if tty -s; then
 fi
 
 # Yazi
-ya pkg add AnirudhG07/rich-preview
-ya pkg add boydaihungst/mediainfo
-ya pkg add dedukun/bookmarks
-ya pkg add peterfication/mux
-ya pkg add uhs-robert/sshfs
-ya pkg add yazi-rs/plugins:chmod
-ya pkg add yazi-rs/plugins:diff
-ya pkg add yazi-rs/plugins:git
-ya pkg add yazi-rs/plugins:mount
-ya pkg add yazi-rs/plugins:piper
-ya pkg add yazi-rs/plugins:smart-enter
+ya pkg add "AminurAlam/yazi-plugins:preview-epub"
+ya pkg add "AminurAlam/yazi-plugins:preview-git"
+ya pkg add "AminurAlam/yazi-plugins:preview-sqlite"
+ya pkg add "AminurAlam/yazi-plugins:preview-typst"
+ya pkg add "AnirudhG07/archivemount"
+ya pkg add "AnirudhG07/rich-preview"
+ya pkg add "Ape/open-with-cmd"
+ya pkg add "KKV9/compress"
+ya pkg add "Rolv-Apneseth/bypass"
+ya pkg add "ahkohd/eza-preview"
+ya pkg add "boydaihungst/mediainfo"
+ya pkg add "dedukun/bookmarks"
+ya pkg add "ettom/openscad"
+ya pkg add "gesellkammer/audio-preview"
+ya pkg add "macydnah/office"
+ya pkg add "ndtoan96/ouch"
+ya pkg add "peterfication/mux"
+ya pkg add "ruudjhuu/f3d-preview"
+ya pkg add "uhs-robert/sshfs"
+ya pkg add "wylie102/duckdb"
+ya pkg add "yazi-rs/plugins:chmod"
+ya pkg add "yazi-rs/plugins:diff"
+ya pkg add "yazi-rs/plugins:git"
+ya pkg add "yazi-rs/plugins:mount"
+ya pkg add "yazi-rs/plugins:piper"
+ya pkg add "yazi-rs/plugins:smart-enter"
 ya pkg upgrade
