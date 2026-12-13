@@ -49,11 +49,14 @@ github = 'Bhupesh-V/ugit'
 github = 'pierpo/fzf-docker'
 [plugins.zsh-completions]
 github = 'zsh-users/zsh-completions'
-[plugins.zsh-autocomplete]
-github = 'marlonrichert/zsh-autocomplete.git'
 # [plugins.fzf-tab-completion]
 # github = 'lincheney/fzf-tab-completion'
 # [plugins.fzf-zsh-completions]
 # github = 'chitoku-k/fzf-zsh-completions'
 [plugins.zsh-autosuggestions]
 github = 'zsh-users/zsh-autosuggestions'
+
+# zsh-autocomplete must be the LAST plugin: it rebinds the delimiters/widgets the plugins
+# above install and presets zle options (it was listed before zsh-autosuggestions).
+[plugins.zsh-autocomplete]
+github = 'marlonrichert/zsh-autocomplete.git'

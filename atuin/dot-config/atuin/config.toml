@@ -30,7 +30,15 @@
 
 ## address of the sync server
 # sync_address = "https://api.atuin.sh"
-sync_address = "http://atuin.riemer.page:8888"
+sync_address = "https://atuin.riemer.page"
+
+## Key bindings. Ctrl-R must have exactly ONE owner: atuin's `atuin init zsh` takes Ctrl-R
+## (and Up-arrow) with a root/foreign widget that OVERRIDES the fzf Ctrl-R widget installed
+## by /usr/share/fzf/key-bindings.zsh (verified: bindkey "^R" = atuin-search-viins).
+## The fzf ^R widget is dead while these are true - and that is fine, it is a config flip,
+## not code: set one to false to hand the key back to fzf.
+bind_ctrl_r = true
+bind_up_arrow = true
 
 ## how often to sync history. note that this is only triggered when a command
 ## is ran, so sync intervals may well be longer

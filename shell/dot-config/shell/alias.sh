@@ -41,9 +41,9 @@ alias edit='$EDITOR'
 ##########
 # others #
 ##########
-alias h="history"
-alias hgr="h | grep"
-alias g="grep"
+alias h='history 1 | ${PAGER:-less}'   # explicit: do not shadow zsh's history builtin
+alias hgr='history 1 | grep'
+# `g` is git (defined below); it used to be grep here and silently lost to that.
 alias a="alias"
 alias s="source"
 alias j="jobs -l"
@@ -90,11 +90,16 @@ alias ivm='$EDITOR'
 alias :w="echo this is not vim 🌟"
 alias :q='exit'
 command -v weechat >/dev/null && alias weechat='weechat -d ${XDG_CONFIG_HOME}/weechat'
-alias wget='wget --hsts-file=${XDG_DATA_HOME}/wget-hsts'
+alias wget='wget --hsts-file="$XDG_DATA_HOME/wget-hsts"'
 
 # Clipboard
-alias setclip='xclip -selection c'
-alias getclip='xclip -selection clipboard -o'
+if command -v wl-copy >/dev/null 2>&1; then
+	alias setclip='wl-copy'
+	alias getclip='wl-paste'
+else
+	alias setclip='xclip -selection c'
+	alias getclip='xclip -selection clipboard -o'
+fi
 
 #PAGER
 if command -v bat >/dev/null; then
@@ -108,7 +113,11 @@ alias g='git'
 alias gitui='gitui -t mocha.ron'
 alias gs='git status -sb'
 # copy the current branch name
-alias gcb='git rev-parse --abbrev-ref HEAD | pbcopy'
+# NOT as "gcb() { ... }": this file gets sourced twice (on re-source "alias gcb" already
+# exists) and zsh refuses to define a function whose name is an alias ("defining function
+# based on alias"). unalias first makes it re-sourceable.
+unalias gcb 2>/dev/null
+gcb() { git rev-parse --abbrev-ref HEAD | { command -v wl-copy >/dev/null 2>&1 && wl-copy || { command -v xclip >/dev/null 2>&1 && xclip -selection clipboard || cat; }; }; }
 alias cal='ncal -w -M -A 6 -B 1'
 alias wttr='curl wttr.in/lisbon'
 command -v eva >/dev/null && alias bc="eva"
@@ -178,7 +187,7 @@ alias avante='nvim -c "lua vim.defer_fn(function()require(\"avante.api\").zen_mo
 # Global aliases
 alias -g NE='2>/dev/null'
 alias -g ND='>/dev/null'
-alias -g NUL='>/dev/null 2>1'
+alias -g NUL='>/dev/null 2>&1'   # was "2>1": that redirects stdout to a FILE named "1"
 alias -g JQ='| jq'
 alias -g C='| wl-copy'
 alias -g L='| less'
