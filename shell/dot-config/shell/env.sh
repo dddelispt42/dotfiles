@@ -153,8 +153,10 @@ export RFC_DIR=$XDG_CACHE_HOME/RFCs
 export CHTSH_HOME=$XDG_CACHE_HOME/cht.sh
 
 # user logging
+# no `mkdir -p` here: env.sh is sourced by every shell (and twice per zsh), and a
+# filesystem operation in that path can fail on odd mounts (read-only, NFS) long before
+# a prompt exists. Create it where the log is written, or once by install.sh.
 export USER_LOGS_DIR="$XDG_CACHE_HOME"/logs
-mkdir -p "$USER_LOGS_DIR"
 
 # pylint
 export PYLINTHOME=${XDG_CONFIG_HOME:-$HOME/.config}/pylint

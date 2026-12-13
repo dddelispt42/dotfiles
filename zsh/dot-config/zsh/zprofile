@@ -1,5 +1,3 @@
-# zprofile loads for login shells (including non-interactive SSH).
-# env.sh exports are always needed; zshrc is guarded by [[ $- == *i* ]]
-# so non-interactive shells skip prompt/fzf/keybinds.
-test -s ~/.config/shell/env.sh && source "$_" || true
-test -s $ZDOTDIR/zshrc && source "$_" || true
+# zprofile runs for login shells only. Nothing to do here: .zshenv runs first (for every
+# zsh) and zsh itself reads ~/.zshrc for interactive login shells. Do NOT source zshrc from
+# zprofile: it ran twice then, and `zsh -l -c cmd` got prompt output in cmd's stdout.

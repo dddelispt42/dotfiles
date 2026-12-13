@@ -34,15 +34,8 @@ _title_precmd() {
 }
 add-zsh-hook precmd _title_precmd
 
-# Enable VBox guest extensions of VBoxClient is installed
-if command -v VBoxClient >/dev/null; then
-	ps aux | grep "[V]BoxClient --vmsvga" >/dev/null || VBoxClient --vmsvga >/dev/null
-	ps aux | grep "[V]BoxClient --clipboard" >/dev/null || VBoxClient --clipboard >/dev/null
-	ps aux | grep "[V]BoxClient --draganddrop" >/dev/null || VBoxClient --draganddrop >/dev/null
-	ps aux | grep "[V]BoxClient --seamless" >/dev/null || VBoxClient --seamless >/dev/null
-	# ps aux | grep "[V]BoxClient --display" >/dev/null || VBoxClient --display >/dev/null
-	ps aux | grep "[V]BoxClient --checkhostversion" >/dev/null || VBoxClient --checkhostversion >/dev/null
-fi
+# VBox guest extensions are started once per session (dwm/autostart.sh style), not by
+# every new shell: five `ps aux | grep` pipelines per terminal add nothing there.
 
 if command -v aichat >/dev/null; then
     _aichat_zsh() {
@@ -58,17 +51,25 @@ if command -v aichat >/dev/null; then
     bindkey '\ee' _aichat_zsh
 fi
 
-test -s /usr/share/fzf/key-bindings.zsh && source "$_" || true
-test -s /usr/share/fzf/completion.zsh && source "$_" || true
-test -s /usr/share/doc/fzf/examples/key-bindings.zsh && source "$_" || true
-test -s ${XDG_CONFIG_HOME:-$HOME/.config}/shell/env.sh && source "$_" || true
-test -s ${XDG_CONFIG_HOME:-$HOME/.config}/shell/functions.sh && source "$_" || true
-test -s ${XDG_CONFIG_HOME:-$HOME/.config}/shell/ssh_agent.sh && source "$_" || true
-test -s ${XDG_CONFIG_HOME:-$HOME/.config}/shell/alias.sh && source "$_" || true
-test -s ${XDG_CONFIG_HOME:-$HOME/.config}/shell/keybinding.sh && source "$_" || true
-test -s ${XDG_CONFIG_HOME:-$HOME/.config}/shell/fuzzy_functions.sh && source "$_" || true
-# test -s ${XDG_CONFIG_HOME:-$HOME/.config}/shell/themes.sh && source "$_" || true
-test -s $HOME/dev/cli/fzf-git.sh/fzf-git.sh/shell/themes.sh && source "$_" || true
+# Source an optional file by its own path. NOT `test -s FILE && source "$_"`: `$_` is
+# the last word of the PREVIOUS command and survives a failed test, so a missing file
+# made the next line source whatever `$_` still held (in this block: the previous file).
+# env.sh is deliberately absent here - it is sourced from .zshenv, before zsh reads this.
+_from_file() {
+    [[ -s $1 ]] && source $1
+    return 0
+}
+
+_from_file /usr/share/fzf/key-bindings.zsh
+_from_file /usr/share/fzf/completion.zsh
+_shell_dir=${XDG_CONFIG_HOME:-$HOME/.config}/shell
+_from_file $_shell_dir/functions.sh
+_from_file $_shell_dir/ssh_agent.sh
+_from_file $_shell_dir/alias.sh
+_from_file $_shell_dir/keybinding.sh
+_from_file $_shell_dir/fuzzy_functions.sh
+# _from_file $_shell_dir/themes.sh
+unset _shell_dir
 
 # enable VI mode
 bindkey -v
@@ -76,7 +77,6 @@ export KEYTIMEOUT=1
 # edit line in vim buffer - ctrl-v
 autoload edit-command-line; zle -N edit-command-line
 bindkey '^v' edit-command-line
-bindkey ' ^?' backward-delete-char
 
 test -s ${XDG_CONFIG_HOME:-${HOME}/.config}/broot/launcher/bash/br && source "$_" || true
 
