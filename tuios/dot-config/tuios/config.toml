@@ -211,3 +211,6 @@ enabled = ["chmarax.herdr-nvim", "worktrunk", "ray.plugin-manager"]
 
 [spotlight]
 enabled = false
+
+[hosts.aibox]
+addr = "aibox"

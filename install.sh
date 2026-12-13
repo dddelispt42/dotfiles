@@ -166,6 +166,7 @@ if tty -s; then
 fi
 
 # Yazi
+ya pkg upgrade
 ya pkg add "AminurAlam/yazi-plugins:preview-epub"
 ya pkg add "AminurAlam/yazi-plugins:preview-git"
 ya pkg add "AminurAlam/yazi-plugins:preview-sqlite"
