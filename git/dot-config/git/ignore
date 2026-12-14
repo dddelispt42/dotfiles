@@ -178,3 +178,4 @@ tags-te
 target/
 ~$*
 *.egg
+graphify-out/

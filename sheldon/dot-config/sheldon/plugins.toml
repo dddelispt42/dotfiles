@@ -21,8 +21,8 @@ shell = "zsh"
 
 [plugins.zsh-colored-man-pages]
 github = "ael-code/zsh-colored-man-pages"
-[plugins.zsh-command-time]
-github = "popstas/zsh-command-time"
+# [plugins.zsh-command-time]
+# github = "popstas/zsh-command-time"
 [plugins.zsh-syntax-highlighting]
 github = "zsh-users/zsh-syntax-highlighting"
 # [plugins.fast-syntax-highlighting]
@@ -43,12 +43,12 @@ github = 'djui/alias-tips'
 # github = 'z-shell/zsh-zoxide'
 # [plugins.fzf-tab]
 # github = 'Aloxaf/fzf-tab.git'
-[plugins.ugit]
-github = 'Bhupesh-V/ugit'
+# [plugins.ugit]
+# github = 'Bhupesh-V/ugit'
 [plugins.fzf-docker]
 github = 'pierpo/fzf-docker'
-[plugins.zsh-completions]
-github = 'zsh-users/zsh-completions'
+# [plugins.zsh-completions]
+# github = 'zsh-users/zsh-completions'
 # [plugins.fzf-tab-completion]
 # github = 'lincheney/fzf-tab-completion'
 # [plugins.fzf-zsh-completions]
@@ -58,5 +58,5 @@ github = 'zsh-users/zsh-autosuggestions'
 
 # zsh-autocomplete must be the LAST plugin: it rebinds the delimiters/widgets the plugins
 # above install and presets zle options (it was listed before zsh-autosuggestions).
-[plugins.zsh-autocomplete]
-github = 'marlonrichert/zsh-autocomplete.git'
+# [plugins.zsh-autocomplete]
+# github = 'marlonrichert/zsh-autocomplete.git'

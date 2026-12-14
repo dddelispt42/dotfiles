@@ -34,22 +34,8 @@ _title_precmd() {
 }
 add-zsh-hook precmd _title_precmd
 
-# VBox guest extensions are started once per session (dwm/autostart.sh style), not by
-# every new shell: five `ps aux | grep` pipelines per terminal add nothing there.
-
-if command -v aichat >/dev/null; then
-    _aichat_zsh() {
-    if [[ -n "$BUFFER" ]]; then
-        local _old=$BUFFER
-        BUFFER+="⌛"
-        zle -I && zle redisplay
-        BUFFER=$(aichat -e "$_old")
-        zle end-of-line
-    fi
-    }
-    zle -N _aichat_zsh
-    bindkey '\ee' _aichat_zsh
-fi
+# intialize compinit explicitly
+autoload -Uz compinit && compinit -u
 
 # Source an optional file by its own path. NOT `test -s FILE && source "$_"`: `$_` is
 # the last word of the PREVIOUS command and survives a failed test, so a missing file
