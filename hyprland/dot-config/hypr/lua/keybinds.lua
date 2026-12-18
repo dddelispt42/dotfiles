@@ -50,7 +50,9 @@ hl.bind(mainMod .. " + SHIFT + L", hl.dsp.exec_cmd("waylock"))
 hl.bind(mainMod .. " + N", hl.dsp.exec_cmd(term .. " -e news"))
 hl.bind(mainMod .. " + Y", hl.dsp.exec_cmd(term .. " -e ytfzf -tfs"))
 hl.bind(mainMod .. " + R", hl.dsp.reload_config())
-hl.bind(mainMod .. " + Decimal", hl.dsp.exec_cmd("rofimenu"))
+local KP_DECIMAL = "code:91" -- keypad decimal (<KPDL> = evdev keycode 91)
+hl.bind(mainMod .. " + " .. KP_DECIMAL, hl.dsp.exec_cmd("rofimenu"))
+-- hl.bind(mainMod .. " + Decimal", hl.dsp.exec_cmd("rofimenu"))
 hl.bind(mainMod .. " + A", hl.dsp.exec_cmd("rofi-pass"))
 
 -- Screenshots. `grim -g "$(slurp)"` is still evaluated by /bin/sh.
