@@ -1,0 +1,34 @@
+-- Hyprland configuration (Lua)
+--
+-- Lua successor of hyprland.conf. Keep both files around:
+--   * hyprland.lua.new  -> this file, NOT picked up automatically by Hyprland
+--   * hyprland.conf     -> the legacy config, still the default
+--
+-- Switch between them with:
+--   hypr-start-lua       (start-hyprland -- --config ~/.config/hypr/hyprland.lua.new)
+--   hypr-start-conf      (start-hyprland -- --config ~/.config/hypr/hyprland.conf)
+--
+-- Once you are happy, `mv hyprland.lua.new hyprland.lua` — Hyprland prefers
+-- hyprland.lua over hyprland.conf automatically (see Jeremy::getMainConfigPath):
+--   1. --config / HYPRLAND_CONFIG
+--   2. $XDG_CONFIG_HOME/hypr/hyprland.lua, then hyprlandd.lua (debug builds)
+--   3. $XDG_CONFIG_DIRS/hypr/hyprland.lua, then /etc/xdg/hypr/hyprland.lua
+--   (hyprland.conf is no longer consulted by 0.57 — this fork keeps it reachable
+--    only through an explicit --config path.)
+--
+-- Modules live next to this file in lua/ and are loaded with require().
+-- Each require is a separate Lua scope: a runtime error in one module does not
+-- stop the others (but a missing module aborts *this* file).
+--
+-- Reference: https://wiki.hypr.land/configuring/
+-- API stubs for LSP: /usr/share/hypr/stubs/ (point .luarc.json at it)
+
+local M = "lua"
+
+-- Everything that mirrors hyprland.conf line-for-line lives in these modules.
+require(M .. ".monitors") -- monitor=, preferred modes and layout
+require(M .. ".env") -- env =, XDG_* defaults
+require(M .. ".autostart") -- exec-once =
+require(M .. ".input") -- input { ... }
+require(M .. ".look_and_feel") -- general/decoration/animations/gestures/misc, layout options
+require(M .. ".keybinds") -- bind =, bindm =, submap= blocks

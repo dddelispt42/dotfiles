@@ -1,0 +1,119 @@
+submap           chord                  conf dispatcher           expected lua          actual lua            status
+------------------------------------------------------------------------------------------------------------------------
+<global>         0 + SHIFT + SUPER      movetoworkspacesilent     window.move           window.move           ok
+<global>         0 + SUPER              workspace                 focus                 focus                 ok
+<global>         1 + CTRL + SUPER       movecurrentworkspacetomo  workspace.move        workspace.move        ok
+<global>         1 + SHIFT + SUPER      movetoworkspacesilent     window.move           window.move           ok
+<global>         1 + SUPER              workspace                 focus                 focus                 ok
+<global>         2 + CTRL + SUPER       movecurrentworkspacetomo  workspace.move        workspace.move        ok
+<global>         2 + SHIFT + SUPER      movetoworkspacesilent     window.move           window.move           ok
+<global>         2 + SUPER              workspace                 focus                 focus                 ok
+<global>         3 + SHIFT + SUPER      movetoworkspacesilent     window.move           window.move           ok
+<global>         3 + SUPER              workspace                 focus                 focus                 ok
+<global>         4 + SHIFT + SUPER      movetoworkspacesilent     window.move           window.move           ok
+<global>         4 + SUPER              workspace                 focus                 focus                 ok
+<global>         5 + SHIFT + SUPER      movetoworkspacesilent     window.move           window.move           ok
+<global>         5 + SUPER              workspace                 focus                 focus                 ok
+<global>         6 + SHIFT + SUPER      movetoworkspacesilent     window.move           window.move           ok
+<global>         6 + SUPER              workspace                 focus                 focus                 ok
+<global>         7 + SHIFT + SUPER      movetoworkspacesilent     window.move           window.move           ok
+<global>         7 + SUPER              workspace                 focus                 focus                 ok
+<global>         8 + SHIFT + SUPER      movetoworkspacesilent     window.move           window.move           ok
+<global>         8 + SUPER              workspace                 focus                 focus                 ok
+<global>         9 + SHIFT + SUPER      movetoworkspacesilent     window.move           window.move           ok
+<global>         9 + SUPER              workspace                 focus                 focus                 ok
+<global>         A + SUPER              exec                      exec_cmd              exec_cmd              ok
+<global>         ALT + J + SUPER        layoutmsg                 layout                layout                ok
+<global>         ALT + K + SUPER        layoutmsg                 layout                layout                ok
+<global>         ALT + PRINT            exec                      exec_cmd              exec_cmd              ok
+<global>         B + SUPER              exec                      exec_cmd              exec_cmd              ok
+<global>         C + SUPER              exec                      exec_cmd              exec_cmd              ok
+<global>         D + SUPER              exec                      exec_cmd              exec_cmd              ok
+<global>         DECIMAL + SUPER        exec                      exec_cmd              exec_cmd              ok
+<global>         DOWN + SUPER           movefocus                 focus                 focus                 ok
+<global>         F + SHIFT + SUPER      exec                      exec_cmd              exec_cmd              ok
+<global>         F + SUPER              fullscreen                window.fullscreen     window.fullscreen     ok
+<global>         G + SUPER              exec                      exec_cmd              exec_cmd              ok
+<global>         H + SHIFT + SUPER      exec                      exec_cmd              exec_cmd              ok
+<global>         I + SUPER              submap                    submap                submap                ok
+<global>         J + SHIFT + SUPER      layoutmsg                 layout                layout                ok
+<global>         J + SUPER              layoutmsg                 layout                layout                ok
+<global>         K + SHIFT + SUPER      layoutmsg                 layout                layout                ok
+<global>         K + SUPER              layoutmsg                 layout                layout                ok
+<global>         L + SHIFT + SUPER      exec                      exec_cmd              exec_cmd              ok
+<global>         LEFT + SUPER           movefocus                 focus                 focus                 ok
+<global>         M + SUPER              submap                    submap                submap                ok
+<global>         MINUS + SUPER          layoutmsg                 layout                layout                ok
+<global>         MOUSE:272 + SUPER      movewindow                window.drag           window.drag           ok
+<global>         MOUSE:273 + SUPER      resizewindow              window.resize         window.resize         ok
+<global>         MOUSE_DOWN + SUPER     workspace                 focus                 focus                 ok
+<global>         MOUSE_UP + SUPER       workspace                 focus                 focus                 ok
+<global>         N + SUPER              exec                      exec_cmd              exec_cmd              ok
+<global>         O + SUPER              submap                    submap                submap                ok
+<global>         P + SUPER              pin                       window.pseudo         window.pseudo         ok
+<global>         PLUS + SUPER           layoutmsg                 layout                layout                ok
+<global>         PRINT                  exec                      exec_cmd              exec_cmd              ok
+<global>         PRINT + SHIFT          exec                      exec_cmd              exec_cmd              ok
+<global>         Q + SHIFT + SUPER      exec                      exec_cmd              exec_cmd              ok
+<global>         Q + SUPER              killactive                window.close          window.close          ok
+<global>         R + SUPER              exec                      reload_config         reload_config         ok
+<global>         RETURN + SUPER         exec                      exec_cmd              exec_cmd              ok
+<global>         RIGHT + SUPER          movefocus                 focus                 focus                 ok
+<global>         SHIFT + SPACE + SUPER  togglegroup               group.toggle          group.toggle          ok
+<global>         SHIFT + SUPER + T      exec                      exec_cmd              exec_cmd              ok
+<global>         SUPER + T              exec                      exec_cmd              exec_cmd              ok
+<global>         SUPER + UP             movefocus                 focus                 focus                 ok
+<global>         SUPER + V              togglefloating            window.float          window.float          ok
+<global>         SUPER + Y              exec                      exec_cmd              exec_cmd              ok
+<global>         XF86AUDIOLOWERVOLUME   exec                      exec_cmd              exec_cmd              ok
+<global>         XF86AUDIONEXT          exec                      exec_cmd              exec_cmd              ok
+<global>         XF86AUDIOPLAY          exec                      exec_cmd              exec_cmd              ok
+<global>         XF86AUDIOPREV          exec                      exec_cmd              exec_cmd              ok
+<global>         XF86AUDIORAISEVOLUME   exec                      exec_cmd              exec_cmd              ok
+<global>         XF86AUDIOSTOP          exec                      exec_cmd              exec_cmd              ok
+<global>         XF86MONBRIGHTNESSDOWN  exec                      exec_cmd              exec_cmd              ok
+<global>         XF86MONBRIGHTNESSUP    exec                      exec_cmd              exec_cmd              ok
+opacity          0                      opacity-script            window.set_prop       window.set_prop       ok
+opacity          1                      opacity-script            window.set_prop       window.set_prop       ok
+opacity          2                      opacity-script            window.set_prop       window.set_prop       ok
+opacity          3                      opacity-script            window.set_prop       window.set_prop       ok
+opacity          4                      opacity-script            window.set_prop       window.set_prop       ok
+opacity          5                      opacity-script            window.set_prop       window.set_prop       ok
+opacity          6                      opacity-script            window.set_prop       window.set_prop       ok
+opacity          7                      opacity-script            window.set_prop       window.set_prop       ok
+opacity          8                      opacity-script            window.set_prop       window.set_prop       ok
+opacity          9                      opacity-script            window.set_prop       window.set_prop       ok
+opacity          ESCAPE                 submap                    submap                submap                ok
+opacityinactive  0                      opacity-script-inactive   window.set_prop       window.set_prop       ok
+opacityinactive  1                      opacity-script-inactive   window.set_prop       window.set_prop       ok
+opacityinactive  2                      opacity-script-inactive   window.set_prop       window.set_prop       ok
+opacityinactive  3                      opacity-script-inactive   window.set_prop       window.set_prop       ok
+opacityinactive  4                      opacity-script-inactive   window.set_prop       window.set_prop       ok
+opacityinactive  5                      opacity-script-inactive   window.set_prop       window.set_prop       ok
+opacityinactive  6                      opacity-script-inactive   window.set_prop       window.set_prop       ok
+opacityinactive  7                      opacity-script-inactive   window.set_prop       window.set_prop       ok
+opacityinactive  8                      opacity-script-inactive   window.set_prop       window.set_prop       ok
+opacityinactive  9                      opacity-script-inactive   window.set_prop       window.set_prop       ok
+opacityinactive  ESCAPE                 submap                    submap                submap                ok
+position         ESCAPE                 submap                    submap                submap                ok
+position         H                      moveactive                window.move           window.move           ok
+position         H + SHIFT              resizeactive              window.resize         window.resize         ok
+position         J                      moveactive                window.move           window.move           ok
+position         J + SHIFT              resizeactive              window.resize         window.resize         ok
+position         K                      moveactive                window.move           window.move           ok
+position         K + SHIFT              resizeactive              window.resize         window.resize         ok
+position         L                      moveactive                window.move           window.move           ok
+position         L + SHIFT              resizeactive              window.resize         window.resize         ok
+position         MINUS                  resizeactive              window.resize         window.resize         ok
+position         PLUS                   resizeactive              window.resize         window.resize         ok
+
+conf binds: 106   lua binds: 106
+  submap <global>          conf=73  lua=73
+  submap opacity           conf=11  lua=11
+  submap opacityinactive   conf=11  lua=11
+  submap position          conf=11  lua=11
+
+  intended difference: <global> SHIFT+SPACE+SUPER
+    conf spells it `SUPERSHIFT,SPACE` (no space, hyprlang splits on the modifier name). Both mean SUPER+SHIFT+SPACE.
+
+RESULT: PARITY OK
