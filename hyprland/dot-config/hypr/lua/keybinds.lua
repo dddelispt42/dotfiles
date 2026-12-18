@@ -23,6 +23,29 @@ local locker = "hyprlock" -- $locker
 
 local mainMod = "SUPER"
 
+---------------------
+---- KEY NAMES -----
+---------------------
+-- Lua resolves key names with xkb_keysym_from_name(CASE_INSENSITIVE), the same
+-- call conf mode ends up using. That is stricter than it looks: several X11
+-- names are NOT keysyms and silently resolve to XKB_KEY_NoSymbol, which makes
+-- the bind never fire:
+--
+--   "Decimal"   -> NoSymbol      (the keysym is KP_Decimal)
+--   "SUPER"     -> NoSymbol      (a modifier, not a key)
+--
+-- On this keymap (pt, latin1 model) the keypad decimal key (<KPDL>, evdev
+-- keycode 91) emits KP_Delete at level 0 and only KP_Decimal with AltGr/level3.
+-- Binding KP_Decimal would therefore need AltGr, and KP_Delete would also eat
+-- the real Delete key. `code:<n>` matches the physical key instead: it is
+-- resolved by CResolver::resolveKeycode() as a raw keycode and matched through
+-- SKeycodePattern, independent of layout and modifiers.
+--
+-- So: prefer keysym names you have verified (see _hypr-migration/validate_lua.lua,
+-- which resolves every key through libxkbcommon), and use code:N for keys whose
+-- keysym depends on the layout.
+local KP_DECIMAL = "code:91" -- keypad decimal (<KPDL> = evdev keycode 91)
+
 ----------------
 ---- BINDS ----
 ----------------

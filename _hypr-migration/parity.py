@@ -54,6 +54,13 @@ SILENT = {
 }
 
 
+# Key-name equivalences: a conf key name that is not a keysym (and therefore not
+# bindable in Lua) vs the physical-key spelling used in the Lua config.
+#   Decimal is an X11 name, not a keysym; the keypad decimal key is <KPDL> =
+#   evdev keycode 91, and Lua binds it as code:91 (layout/modifier independent).
+KEY_ALIASES = {"DECIMAL": "CODE:91"}
+
+
 def chord(k):
     out = set()
     for t in re.split(r"\s*\+\s*|\s+", k):
@@ -65,6 +72,7 @@ def chord(k):
         # `bind=$mainMod SHIFT, SPACE`.
         if t.startswith("$MAINMOD"):
             t = "SUPER" + t[len("$MAINMOD"):]
+        t = KEY_ALIASES.get(t, t)
         for m in ("SUPER", "SHIFT", "CTRL", "ALT", "MOD", "LOGO"):
             if t.startswith(m) and len(t) > len(m):
                 out.add(m)

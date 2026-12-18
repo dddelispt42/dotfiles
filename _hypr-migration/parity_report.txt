@@ -28,8 +28,8 @@ submap           chord                  conf dispatcher           expected lua  
 <global>         ALT + PRINT            exec                      exec_cmd              exec_cmd              ok
 <global>         B + SUPER              exec                      exec_cmd              exec_cmd              ok
 <global>         C + SUPER              exec                      exec_cmd              exec_cmd              ok
+<global>         CODE:91 + SUPER        exec                      exec_cmd              exec_cmd              ok
 <global>         D + SUPER              exec                      exec_cmd              exec_cmd              ok
-<global>         DECIMAL + SUPER        exec                      exec_cmd              exec_cmd              ok
 <global>         DOWN + SUPER           movefocus                 focus                 focus                 ok
 <global>         F + SHIFT + SUPER      exec                      exec_cmd              exec_cmd              ok
 <global>         F + SUPER              fullscreen                window.fullscreen     window.fullscreen     ok

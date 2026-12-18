@@ -158,6 +158,62 @@ local function makeTop(name, fn)
     end
 end
 
+
+-- ---------------------------------------------------------------------------
+-- Real key-name resolution through libxkbcommon (the same call Hyprland makes
+-- in Keybinds::CKey::CKey / CResolver::resolveKeycode):
+--   xkb_keysym_from_name(name, XKB_KEYSYM_CASE_INSENSITIVE) == XKB_KEY_NoSymbol
+-- would make the bind resolve to nothing, i.e. it would silently never fire.
+-- ---------------------------------------------------------------------------
+local keysymLookup
+do
+    local lib = nil
+    local f = io.popen("python3 -c 'import ctypes.util;print(ctypes.util.find_library(\"xkbcommon\") or \"\")' 2>/dev/null")
+    if f then
+        lib = f:read("l")
+        f:close()
+    end
+    if lib and lib ~= "" then
+        -- one process resolves all names; ctypes mirror of
+        -- xkb_keysym_from_name(name, XKB_KEYSYM_CASE_INSENSITIVE)
+        local py = "python3 -c 'import ctypes,sys;"
+            .. "x=ctypes.CDLL(sys.argv[1]);"
+            .. "x.xkb_keysym_from_name.restype=ctypes.c_uint32;"
+            .. "x.xkb_keysym_from_name.argtypes=[ctypes.c_char_p,ctypes.c_int];"
+            .. "[print(x.xkb_keysym_from_name(n.encode(),1)) for n in sys.argv[2:]]'"
+        keysymLookup = function(names)
+            local cmd = py .. " " .. lib
+            for _, n in ipairs(names) do cmd = cmd .. " " .. string.format("%q", n) end
+            local h = io.popen(cmd)
+            if not h then return {} end
+            local res = {}
+            for line in h:lines() do
+                res[#res + 1] = tonumber(line) or 0
+            end
+            h:close()
+            return res
+        end
+    end
+end
+
+-- Hyprland-specific key spellings accepted before the keysym lookup
+-- (Keybinds::CKey::CKey and CResolver::resolveKeycode)
+local function hyprKeyKind(tok)
+    local t = tok:lower()
+    if t == "catchall" or t:sub(1, 6) == "mouse:" or t:sub(1, 7) == "switch:" then return "event" end
+    if t == "mouse_down" or t == "mouse_up" or t == "mouse_left" or t == "mouse_right" then return "event" end
+    if t:sub(1, 5) == "code:" then return "keycode" end
+    if t:match("^%d+$") and tonumber(t) > 9 then return "keycode-raw" end
+    return "keysym"
+end
+
+-- Hints for the most common non-keysym names, so the error is actionable.
+local KEYSYM_HINT = {
+    decimal = "use \"code:91\" (keypad <-decimal->/<KPDL>), or KP_Decimal if you really "
+        .. "mean the AltGr level (pt layout: level0 is KP_Delete)",
+    ["enter"] = "the keysym is Return",
+}
+
 local ALLOWED_KEYTOKENS = {
     SUPER = true, SHIFT = true, CTRL = true, ALT = true, MOD = true, LOGO = true, WIN = true,
     CAPS = true, LOCK = true, HYPER = true, META = true, NUM = true,
@@ -170,11 +226,50 @@ local function validateKeys(keys)
         tokens[#tokens + 1] = (tok:gsub("^%s+", ""):gsub("%s+$", ""))
     end
     if #tokens == 0 then err("hl.bind: empty key string") return end
+
+    local toCheck = {}
+    for i, tok in ipairs(tokens) do
+        if tok:find(" ") then err(string.format("hl.bind(\"%s\"): token %q contains a space", keys, tok)) end
+        -- a token in modifier position is a modifier (checked last); it is not
+        -- looked up as a keysym. The key (last token) always is - that also
+        -- catches a modifier accidentally placed last.
+        local isModPos = i < #tokens and ALLOWED_KEYTOKENS[tok:upper()]
+        if not isModPos and hyprKeyKind(tok) == "keysym" then
+            toCheck[#toCheck + 1] = { tok = tok, pos = i }
+        end
+    end
+
+    -- resolve every keysym-ish token in one shot
+    if keysymLookup and #toCheck > 0 then
+        local names = {}
+        for _, c in ipairs(toCheck) do
+            names[#names + 1] = c.tok
+        end
+        local syms = keysymLookup(names)
+        for idx, c in ipairs(toCheck) do
+            local sym = syms[idx] or 0
+            if sym == 0 then
+                local hint = KEYSYM_HINT[c.tok:lower()]
+                err(string.format("hl.bind(\"%s\"): %q is not a keysym (xkb_keysym_from_name -> NoSymbol); "
+                    .. "this bind would silently never fire%s", keys, c.tok, hint and (". Hint: " .. hint) or ""))
+            end
+        end
+    end
+
+    -- modifier positions: every token except the last must be a modifier
     for i, tok in ipairs(tokens) do
         if i < #tokens and not ALLOWED_KEYTOKENS[tok:upper()] then
             err(string.format("hl.bind(\"%s\"): %q is in modifier position but is not a modifier", keys, tok))
         end
-        if tok:find(" ") then err(string.format("hl.bind(\"%s\"): token %q contains a space", keys, tok)) end
+
+        -- code:<n> must be an evdev keycode (linux/input-event-codes.h range)
+        local code = tok:match("^[Cc][Oo][Dd][Ee]:(%d+)$")
+        if code then
+            local n = tonumber(code)
+            if n < 1 or n > 767 then
+                err(string.format("hl.bind(\"%s\"): code:%d is out of the evdev keycode range 1..767", keys, n))
+            end
+        end
     end
 end
 

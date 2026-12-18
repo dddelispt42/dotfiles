@@ -10,6 +10,11 @@
     "modules-right": ["tray", "idle_inhibitor", "bluetooth", "pulseaudio", "network", "cpu", "memory", "temperature", "backlight", "battery", "battery#bat2", "clock"],
     // Modules configuration
     "hyprland/workspaces": {
+      // NOTE: hyprland/workspaces never reads "on-click" — clicking a button
+      // always sends "dispatch workspace <name>" itself. On Waybar < 0.16 that
+      // is the legacy string, which Hyprland's Lua config ignores, so clicks do
+      // nothing while SUPER+N still works. Fixed in Waybar 0.16.0. The key below
+      // is inert; harmless to keep for reference.
       "format": "{icon}",
       "on-click": "activate",
       "format-icons": {
